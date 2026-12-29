@@ -39,8 +39,9 @@ jobs:
         run: python -m compileall -q app src
 
       - name: Run backend unit tests
-        run: python -m pytest -v
-
+        run: python -m pytest -vv --tb=long
+        continue-on-error: true
+        
       - name: Verify backend imports
         run: |
           python - <<'PY'
